@@ -6,12 +6,16 @@
 class ScavTrap : public ClapTrap {
 public:
 	ScavTrap();
+	ScavTrap(const std::string &name);
 	ScavTrap(const ScavTrap &);
 	ScavTrap &operator=(const ScavTrap &);
 	~ScavTrap();
 
-private:
-	
+
+	//other member functions
+	void attack(const std::string &);
+	void guardGate();
+
 };
 
 

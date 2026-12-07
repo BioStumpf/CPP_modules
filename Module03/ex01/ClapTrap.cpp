@@ -2,14 +2,19 @@
 #include <iostream>
 #include <limits>
 
-ClapTrap::ClapTrap() {
+ClapTrap::ClapTrap()
+	: _name("unknown"),
+	_hit_points(10),
+	_energy_points(10),
+	_attack_damage(0) {
 	std::cout << "ClapTrap " << "\"unknown\" " << "default constructed." << std::endl;
 }
+
 ClapTrap::ClapTrap(const std::string &name)
 	: _name(name),
 	_hit_points(10),
 	_energy_points(10),
-	_attack_damage(10) {
+	_attack_damage(0) {
 	std::cout << "ClapTrap " << _name << " constructed from name." << std::endl;
 }
 
@@ -78,6 +83,38 @@ void ClapTrap::takeDamage(unsigned int amount) {
 		<< _hit_points
 		<< " hit points are left."
 		<< std::endl;
+}
+
+void ClapTrap::set_name(const std::string &name) {
+	_name = name;
+}
+
+void ClapTrap::set_hit_points(const unsigned int &hit_points) {
+	_hit_points = hit_points;
+}
+
+void ClapTrap::set_energy_points(const unsigned int &energy_points) {
+	_energy_points = energy_points;
+}
+
+void ClapTrap::set_attack_damage(const unsigned int &attack_damage) {
+	_attack_damage = attack_damage;
+}
+
+const std::string &ClapTrap::get_name() const {
+	return _name;
+}
+
+const unsigned int &ClapTrap::get_hit_points() const {
+	return _hit_points;
+}
+
+const unsigned int &ClapTrap::get_energy_points() const {
+	return _energy_points;
+}
+
+const unsigned int &ClapTrap::get_attack_damage() const {
+	return _attack_damage;
 }
 
 void ClapTrap::beRepaired(unsigned int amount) {
