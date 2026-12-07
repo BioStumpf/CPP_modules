@@ -173,7 +173,7 @@ Fixed const &Fixed::max(const Fixed &a, const Fixed &b) {
 }
 
 ///////////////
-//non member functions/ friend functions
+//non member functions
 ///////////////
 std::ostream &operator<<(std::ostream &out, const Fixed &fixed) {
 	out << fixed.toFloat();

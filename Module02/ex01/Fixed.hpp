@@ -32,11 +32,15 @@ class Fixed {
 		//to all the private and protected memebers of the class.
 		//so you'd call it like:
 		//operator<<(std::cout, fixed_obj);
-		friend std::ostream &operator<<(std::ostream &out, const Fixed &fixed);
+		// friend std::ostream &operator<<(std::ostream &out, const Fixed &fixed);
 	
 	private:
 		int _value;
 		static const int _fraction;
 };
 
+	std::ostream &operator<<(std::ostream &out, const Fixed &fixed);
+
 #endif
+
+

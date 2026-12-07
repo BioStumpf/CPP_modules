@@ -63,7 +63,7 @@ int Fixed::toInt( void ) const {
 	return _value >> _fraction;
 }
 
-//non member functions/ friend functions
+//non member functions
 std::ostream &operator<<(std::ostream &out, const Fixed &fixed) {
 	out << fixed.toFloat();
 	return out;
