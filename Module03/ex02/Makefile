@@ -10,7 +10,7 @@ SRCS := main.cpp ClapTrap.cpp FragTrap.cpp
 OBJS := $(patsubst %.cpp, $(OBJ_DIR)%.o, $(SRCS))
 DEPS := $(patsubst %.cpp, $(DEP_DIR)%.d, $(SRCS)) 
 
-NAME := ScavTrap
+NAME := FragTrap
 CC := c++
 CFLAGS_SRC := -Wall -Wextra -Werror -std=c++98
 CFLAGS_OBJ = $(CFLAGS_SRC) -MMD -MP -MF $(DEP_DIR)$*.d

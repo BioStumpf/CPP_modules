@@ -6,11 +6,11 @@ BLUE   = \033[34m
 
 DEP_DIR := dep/
 OBJ_DIR := obj/
-SRCS := main.cpp ClapTrap.cpp FragTrap.cpp
+SRCS := main.cpp ClapTrap.cpp ScavTrap.cpp FragTrap.cpp DiamondTrap.cpp
 OBJS := $(patsubst %.cpp, $(OBJ_DIR)%.o, $(SRCS))
 DEPS := $(patsubst %.cpp, $(DEP_DIR)%.d, $(SRCS)) 
 
-NAME := ScavTrap
+NAME := DiamondTrap
 CC := c++
 CFLAGS_SRC := -Wall -Wextra -Werror -std=c++98
 CFLAGS_OBJ = $(CFLAGS_SRC) -MMD -MP -MF $(DEP_DIR)$*.d

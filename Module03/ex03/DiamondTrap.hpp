@@ -12,6 +12,8 @@ public:
 	DiamondTrap &operator=(const DiamondTrap &);
 	~DiamondTrap();
 
+	void attack(const std::string &);
+
 private:
 	std::string _name;
 

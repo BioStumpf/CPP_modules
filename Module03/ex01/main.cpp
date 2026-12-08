@@ -2,22 +2,18 @@
 #include <limits>
 
 int main() {
-// show construction order: ClapTrap first, then ScavTrap
 	ScavTrap a("SA");
 	ScavTrap b(a);
 	ScavTrap c;
 	c = a;
 
-	// show ScavTrap has its own attack message and 20 damage
-	a.attack("some ClapTrap");
-
-	// show that attack is limited to 50 energy points (1 already used above)
-	for (int i = 0; i < 49; i++)
+	//50 lives, after we cant do anything anymore
+	for (int i = 0; i < 50; i++)
 		a.attack("some ClapTrap");
 	a.attack("some ClapTrap");
 	a.beRepaired(1);
 
-	// show that ScavTrap has 100 hit points and inherits takeDamage/beRepaired
+	// we have 100 lives
 	b.takeDamage(99);
 	b.beRepaired(1);
 	b.takeDamage(100);
@@ -25,22 +21,20 @@ int main() {
 	b.attack("some ClapTrap");
 	b.beRepaired(std::numeric_limits<unsigned int>::max());
 
-	// show that copy assignment kept the ScavTrap stats and guardGate works
+	//copy assignment works
 	c.attack("some ClapTrap");
 	c.guardGate();
 
-	// show that a plain ClapTrap still has its own stats and messages
+	//claptrap base class remains with its own function implemetations
 	ClapTrap d("CA");
 	d.attack("some ScavTrap");
 
-	// show that through a ClapTrap reference, ClapTrap::attack is called
-	// (attack is not virtual yet)
+	// through a ClapTrap reference, ClapTrap::attack is called -> static object type matters here 
 	ClapTrap &ref = a;
 	ref.takeDamage(1);
 	ScavTrap e("SE");
 	ClapTrap &ref2 = e;
 	ref2.attack("some ClapTrap");
 
-	// show destruction order: ScavTrap first, then ClapTrap (reverse of construction)
 	return 0;
 }
