@@ -29,7 +29,7 @@ int main() {
 	arr[i++] = new Dog(*brain);
 	//brain changes, but is deepcopied into Dog, so Dog shouldnt change
 	brain->set_idea(0, "TOYYYYYY");
-	arr[i] = new Dog(*dynamic_cast<Dog*>(arr[i - 1]));
+	arr[i] = new Dog(*static_cast<Dog*>(arr[i - 1]));
 	//change brain
 
 	while (++i < (MAX / 2)) {
