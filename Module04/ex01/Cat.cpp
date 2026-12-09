@@ -18,7 +18,6 @@ Cat::Cat(const Brain &other_brain) : Animal(), brain(new Brain(other_brain)) {
 
 //here we need the constructor for Animal(other), cause otherwise the default constructor would be called
 Cat::Cat(const Cat &other) : Animal(other), brain(new Brain(*other.brain)) {
-	this->type = "Cat";
 	std::cout << "Cat copy constructed." << std::endl;
 }
 
