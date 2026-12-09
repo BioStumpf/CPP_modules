@@ -23,6 +23,8 @@ void Animal::makeSound() const {
 	std::cout << "I DONT MAKE A SOUND!!!" << std::endl;
 }
 
+void Animal::screamIdeas() const {}
+
 const std::string &Animal::getType() const {
 	return this->type;
 }

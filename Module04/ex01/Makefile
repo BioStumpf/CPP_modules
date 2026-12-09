@@ -6,7 +6,7 @@ BLUE   = \033[34m
 
 DEP_DIR := dep/
 OBJ_DIR := obj/
-SRCS := main.cpp Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp
+SRCS := main.cpp Animal.cpp Dog.cpp Cat.cpp Brain.cpp
 OBJS := $(patsubst %.cpp, $(OBJ_DIR)%.o, $(SRCS))
 DEPS := $(patsubst %.cpp, $(DEP_DIR)%.d, $(SRCS)) 
 

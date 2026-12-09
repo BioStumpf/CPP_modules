@@ -2,6 +2,7 @@
 #define BRAIN
 
 #include <string>
+#include <stdint.h>
 
 class Brain {
 
@@ -11,11 +12,10 @@ public:
 	Brain();
 	Brain(const Brain &);
 	Brain &operator=(const Brain &);
-	Brain(const std::string (&ideas)[100]);
 	~Brain();
 
 	const IdeaArray &get_ideas() const;
-
+	void set_idea(const uint8_t idx, const std::string &idea);
 
 private:
 	IdeaArray ideas;
